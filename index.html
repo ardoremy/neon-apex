@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Neon Apex • Sunset Circuit</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <main id="menu">
+      <img id="hero" src="comet.svg" alt="Pink Comet GT" />
+      <section id="intro">
+        <h1>
+          <svg viewBox="0 0 462 198" role="img" aria-label="Neon Apex">
+            <defs>
+              <linearGradient id="ice" x2="0" y2="1">
+                <stop stop-color="#fff" />
+                <stop offset=".65" stop-color="#f8ffff" />
+                <stop offset="1" stop-color="#85ecff" />
+              </linearGradient>
+              <linearGradient id="rose" x2="0" y2="1">
+                <stop stop-color="#ff84de" />
+                <stop offset=".45" stop-color="#ff2595" />
+                <stop offset="1" stop-color="#fa0063" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(63 4) skewX(-15)" fill-rule="evenodd">
+              <path
+                fill="url(#ice)"
+                d="M0 86V0H30L64 47V0H92V86H62L28 39V86Z M101 0H190V20H130V33H182V52H130V66H190V86H101Z M212 0H282L294 12V74L282 86H212L200 74V12Z M230 21V65H264V21Z M304 86V0H334L368 47V0H396V86H366L332 39V86Z"
+              />
+              <path
+                fill="url(#rose)"
+                d="M-5 188L30 94H76L106 188H72L67 170H35L29 188Z M41 149H62L53 115Z M110 188V94H194L207 107V148L194 161H142V188Z M142 116V139H175V116Z M216 94H306V116H248V130H300V151H248V166H306V188H216Z M308 94H345L364 121L383 94H419L383 140L421 188H383L363 160L343 188H306L345 140Z"
+              />
+            </g>
+          </svg>
+        </h1>
+        <div class="track"><i></i> Sunset Circuit <b></b> 3 laps</div>
+        <button id="start">Start race <span>❯❯</span></button>
+      </section>
+      <footer>
+        <div id="keys">
+          <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> or
+          <kbd>WASD</kbd> Drive <kbd>Space</kbd> Drift
+        </div>
+        <div class="best">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M6 3H18V9C18 18 6 18 6 9Z M6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 16V21M7 21H17"
+            />
+          </svg>
+          Best lap <strong id="record"></strong>
+        </div>
+      </footer>
+    </main>
+    <div id="tools">
+      <button id="pause" aria-label="Pause" hidden>Ⅱ</button
+      ><button id="sound" aria-label="Toggle sound">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
+          <path id="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19" />
+        </svg>
+      </button>
+    </div>
+    <section id="hud" hidden>
+      <div class="stats">
+        <div>Lap<strong id="lap"></strong></div>
+        <div>Pos<strong id="pos"></strong></div>
+        <div>Time<strong id="time"></strong></div>
+      </div>
+      <div id="speed"></div>
+      <div id="count"></div>
+      <div id="touch">
+        <button data-key="Left" aria-label="Left">◀</button
+        ><button data-key="Right" aria-label="Right">▶</button>
+        <button data-key="Space">Drift</button
+        ><button data-key="Down">Brake</button
+        ><button data-key="Up">Gas</button>
+      </div>
+    </section>
+    <dialog id="panel">
+      <div class="track">Sunset Circuit</div>
+      <h2 id="heading"></h2>
+      <div id="results"></div>
+      <button id="resume">Resume</button><button id="retry">Race again</button
+      ><button id="home">Main menu</button>
+    </dialog>
+    <script src="sky.js"></script>
+    <script src="game.js"></script>
+    <script src="drive.js"></script>
+  </body>
+</html>

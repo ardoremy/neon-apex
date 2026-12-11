@@ -1,0 +1,52 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420">
+<defs>
+<linearGradient id="body" x2=".2" y2="1"><stop stop-color="#fff5aa"/><stop offset=".13" stop-color="#ff709e"/><stop offset=".38" stop-color="#ff137f"/><stop offset=".67" stop-color="#bc005d"/><stop offset="1" stop-color="#290641"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#080827"/><stop offset=".7" stop-color="#392378"/><stop offset="1" stop-color="#fb367d"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ff008d"/><stop offset="1" stop-color="#fc0082" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-60%" width="220%" y="-100%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+<g id="wheel">
+<ellipse rx="47" ry="71" fill="#06041a"/>
+<ellipse rx="34" ry="62" fill="#201035" stroke="#fc419d" stroke-width="3"/>
+<ellipse rx="30" ry="56" fill="#08051e" stroke="#813876" stroke-width="4"/>
+<path d="M0 -56V56M-29 0H29M-22 -40L22 40M-22 40L22 -40" stroke="#49356d" stroke-width="8"/>
+<ellipse rx="10" ry="18" fill="#0a0924" stroke="#a34284" stroke-width="3"/>
+<path d="M30 15Q19 81 -18 50" fill="none" stroke="#13edff" stroke-width="3"/>
+</g>
+<g id="lights" fill="#fff3ba" stroke="#ff2449" stroke-width="4">
+<path d="M72 201L186 211V242L73 230Z M298 215L426 208L419 241L298 248Z"/>
+</g>
+</defs>
+<ellipse cx="388" cy="343" rx="383" ry="76" fill="url(#glow)"/>
+<path d="M23 334L708 223L796 270L478 393Z" fill="#05041a"/>
+<path d="M52 339L430 384L761 266" stroke="#03ffff" stroke-width="11" fill="none" filter="url(#blur)"/>
+<path d="M78 284L92 343Q125 362 170 339L400 363L495 377L764 266L724 162Z" fill="#050418"/>
+<use href="#wheel" transform="translate(716 232) scale(.74 .79)"/>
+<use href="#wheel" transform="translate(513 304) skewY(-9)"/>
+<path fill="url(#body)" stroke="#ff5ba7" stroke-width="2" d="M44 183L115 145L193 134L322 68Q364 48 528 63Q564 65 643 126L733 148L772 177L786 256L750 267Q751 167 716 171Q680 173 673 288L563 328Q571 210 521 215Q466 218 459 354L430 374L55 320Z"/>
+<path fill="#ff98ad" d="M51 181L192 134L333 68L505 64L388 80L272 152L450 178L669 129L453 191Z"/>
+<path fill="url(#glass)" stroke="#ffcad8" stroke-width="3" d="M151 148L328 73L475 79L371 157Z"/>
+<path d="M177 139L380 147M207 126L395 133M236 114L412 120M267 102L428 107M291 92L445 97" stroke="#0a0927" stroke-width="7"/>
+<path fill="#120b34" stroke="#ffadd5" stroke-width="3" d="M426 160L510 76Q544 65 626 128Z"/>
+<path fill="#693594" d="M502 139L516 81L588 124Z"/>
+<path fill="#ff6399" d="M522 82L584 124L615 126Q555 78 522 82"/>
+<path d="M501 91L489 148" stroke="#130828" stroke-width="10"/>
+<path d="M469 191L763 157L546 207L571 252L668 216L572 303L560 325L673 287L675 254L594 281L676 203L685 179L776 177L745 152Z" fill="#740751"/>
+<path fill="#12082c" d="M569 262L657 227L647 251L571 300Z M559 313L675 274L675 292L558 337Z M751 253L786 240L793 260L750 273Z"/>
+<path d="M561 333L674 291M751 271L792 258" stroke="#4cfaff" stroke-width="4"/>
+<path fill="#280833" d="M602 144L606 117L639 111L646 126Z M516 181L553 175L548 182L515 188Z"/>
+<path fill="#ff79b4" d="M606 117L640 109L646 119L615 127Z"/>
+<path d="M44 181L228 197L452 189L429 365L55 320Z" fill="url(#body)"/>
+<path d="M52 190L231 207L439 199L427 253L235 265L56 242Z" fill="#210723"/>
+<use href="#lights" filter="url(#blur)"/><use href="#lights"/>
+<path d="M70 216L188 226M295 231L426 224M106 202V236M147 205V241M338 211V246M381 210V245" stroke="#fc1862" stroke-width="5"/>
+<path fill="#ffcfca" d="M211 223L264 224L252 236H224Z"/>
+<path fill="#100725" d="M48 291L231 318L438 305L437 369L51 325Z M167 269L303 275L299 313L171 305Z"/>
+<path d="M48 322L237 352L438 361" fill="none" stroke="#fe1c87" stroke-width="6"/>
+<path d="M64 334L439 376L463 350" fill="none" stroke="#45fcff" stroke-width="4"/>
+<g fill="#09041b" stroke="#9667bf" stroke-width="5"><ellipse cx="95" cy="313" rx="24" ry="11"/><ellipse cx="383" cy="335" rx="31" ry="14"/></g>
+<text x="235" y="293" transform="rotate(3 235 293)" text-anchor="middle" fill="#62ffff" font-family="monospace" font-size="24" font-weight="bold" letter-spacing="3">APEX</text>
+<path d="M98 183L88 144L122 146L131 186M366 195L365 156L407 154L397 193" fill="#240927"/>
+<path d="M26 126L223 143L451 138L439 160L221 165L37 146Z" fill="#20072e" stroke="#ff248c" stroke-width="3"/>
+<path d="M27 126L64 116L256 132L479 129L451 142L219 147Z" fill="#ff5295"/>
+<path d="M434 120L481 114L462 158L432 165Z" fill="#420e4a" stroke="#ff68b5" stroke-width="3"/>
+</svg>
