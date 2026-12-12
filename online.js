@@ -1,8 +1,7 @@
-// The Render web service hosts both the game and Socket.IO.
-// GitHub Pages can point to the same service once deployed.
-const onlineHost = location.hostname.endsWith(".github.io")
-  ? ""
-  : location.origin;
+﻿// GitHub Pages runs browser-hosted lobbies. Render runs a dedicated server.
+const directMode =
+  location.hostname.endsWith(".github.io") ||
+  location.search.includes("direct=1");
 let socket,
   online = false,
   code,
@@ -66,9 +65,10 @@ function setup(message = "") {
   showMenu();
   $("setup").hidden = false;
   $("lobby").hidden = true;
+  $("friends").querySelector(".track").textContent = "Sunset Circuit";
   $("roomTitle").textContent = "Multiplayer";
   $("leave").textContent = "Back";
-  info(message);
+  info(message || "2–6 drivers. Share your code only with friends.");
   if (!dialog.open) dialog.showModal();
 }
 function leave() {
@@ -76,7 +76,7 @@ function leave() {
   dialog.close();
   history.replaceState(null, "", location.pathname);
 }
-$("multi").hidden = !onlineHost || location.protocol === "file:";
+$("multi").hidden = location.protocol === "file:";
 $("multi").onclick = () => setup();
 $("leave").onclick = leave;
 dialog.oncancel = (e) => {
@@ -90,7 +90,14 @@ $("ready").onclick = () => {
   socket.emit("ready");
 };
 $("copy").onclick = async () => {
-  const url = location.origin + location.pathname + "?room=" + code;
+  const url =
+    location.origin +
+    location.pathname +
+    "?room=" +
+    code +
+    (directMode && !location.hostname.endsWith(".github.io")
+      ? "&direct=1"
+      : "");
   try {
     await navigator.clipboard.writeText(url);
     info("Invite link copied!");
@@ -104,12 +111,18 @@ function enter(create) {
   const invite = $("code").value.trim().toUpperCase();
   if (!create && !/^[A-Z2-9]{6}$/.test(invite))
     return info("Enter a six-character room code.");
-  info("Connecting… The first race may take a minute to load.");
-  const connection = (socket = io(onlineHost, {
-    transports: ["websocket"],
-    reconnection: false,
-    timeout: 85000,
-  }));
+  info(
+    directMode
+      ? "Connecting to lobby…"
+      : "Connecting… The first race may take a minute to load.",
+  );
+  const connection = (socket = directMode
+    ? directRoom(create, invite)
+    : io(location.origin, {
+        transports: ["websocket"],
+        reconnection: false,
+        timeout: 85000,
+      }));
   connection.on("connect", () =>
     connection.emit("enter", {
       create,
@@ -125,7 +138,11 @@ function enter(create) {
     error("Server unavailable. Please try again."),
   );
   connection.on("disconnect", () =>
-    error("Connection lost. Rejoin using your room code."),
+    error(
+      directMode
+        ? "Connection lost or host left the lobby."
+        : "Connection lost. Rejoin using your room code.",
+    ),
   );
   connection.on("notice", error);
   connection.on("lobby", showLobby);
@@ -166,7 +183,20 @@ function showLobby(room) {
   $("roomTitle").textContent = code;
   $("leave").textContent = "Leave room";
   $("roster").replaceChildren();
+  $("countReady").textContent =
+    room.players.length +
+    " / 6 drivers   •   " +
+    room.players.filter((p) => p.ready).length +
+    " ready";
+  $("hostHint").textContent = directMode
+    ? socket.host
+      ? "You’re hosting. Keep this tab open."
+      : "The lobby closes if the host leaves."
+    : "";
   const done = room.players.some((p) => p.result);
+  $("friends").querySelector(".track").textContent = done
+    ? "Race results"
+    : "Private lobby";
   for (const [i, p] of room.players.entries()) {
     const row = document.createElement("div"),
       label = document.createElement("strong");
@@ -259,3 +289,7 @@ if (invitation && !$("multi").hidden) {
   $("code").value = invitation.slice(0, 6);
   setup("Choose a nickname and press Join.");
 }
+
+window.addEventListener("pagehide", () => {
+  if (socket) leave();
+});

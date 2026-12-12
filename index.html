@@ -41,8 +41,8 @@
           </svg>
         </h1>
         <div class="track"><i></i> Sunset Circuit <b></b> 3 laps</div>
-        <button id="start">Start race <span>❯❯</span></button>
-        <button id="multi">Play with friends</button>
+        <button id="start">Solo race <span>❯❯</span></button>
+        <button id="multi">Multiplayer</button>
       </section>
       <footer>
         <div id="keys">
@@ -116,7 +116,7 @@
             autocomplete="off"
         /></label>
         <div id="colors"></div>
-        <button id="create">Create room</button>
+        <button id="create">Create lobby</button>
         <form id="joinForm">
           <input
             aria-label="Room code"
@@ -129,7 +129,9 @@
       </div>
       <div hidden id="lobby">
         <button id="copy">Copy invite link</button>
+        <p id="countReady"></p>
         <div id="roster"></div>
+        <p id="hostHint"></p>
         <button id="ready">Ready</button>
       </div>
       <p id="info" role="status"></p>
@@ -140,6 +142,9 @@
     <script src="physics.js"></script>
     <script src="game.js"></script>
     <script src="socket-client.js"></script>
+    <script src="rooms.js"></script>
+    <script src="peerjs.min.js"></script>
+    <script src="direct.js"></script>
     <script src="online.js"></script>
     <script src="drive.js"></script>
   </body>
