@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -42,6 +42,7 @@
         </h1>
         <div class="track"><i></i> Sunset Circuit <b></b> 3 laps</div>
         <button id="start">Start race <span>❯❯</span></button>
+        <button id="multi">Play with friends</button>
       </section>
       <footer>
         <div id="keys">
@@ -103,7 +104,43 @@
       ><button id="home">Main menu</button>
     </dialog>
     <script src="sky.js"></script>
+    <dialog id="friends">
+      <div class="track">Sunset Circuit</div>
+      <h2 id="roomTitle">Multiplayer</h2>
+      <div id="setup">
+        <label
+          >Driver nickname<input
+            id="nickname"
+            maxlength="12"
+            value="Racer"
+            autocomplete="off"
+        /></label>
+        <div id="colors"></div>
+        <button id="create">Create room</button>
+        <form id="joinForm">
+          <input
+            aria-label="Room code"
+            id="code"
+            placeholder="Room code"
+            maxlength="6"
+            required
+          /><button>Join</button>
+        </form>
+      </div>
+      <div hidden id="lobby">
+        <button id="copy">Copy invite link</button>
+        <div id="roster"></div>
+        <button id="ready">Ready</button>
+      </div>
+      <p id="info" role="status"></p>
+      <button id="leave">Back</button>
+    </dialog>
+    <button id="exitRace" hidden>Leave</button>
+
+    <script src="physics.js"></script>
     <script src="game.js"></script>
+    <script src="socket-client.js"></script>
+    <script src="online.js"></script>
     <script src="drive.js"></script>
   </body>
 </html>

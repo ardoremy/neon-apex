@@ -1,4 +1,4 @@
-﻿* {
+* {
   box-sizing: border-box;
   touch-action: none;
   user-select: none;
@@ -324,5 +324,113 @@ dialog button {
   }
   .best {
     gap: 0.5em;
+  }
+}
+#multi {
+  display: block;
+  margin: 1.2em 0.3em 0;
+  transform: skew(-10deg);
+  font: bold italic 1.08em Arial;
+  padding: 0.8em 1.6em;
+  border: 2px solid cyan;
+  letter-spacing: 0.03em;
+}
+#friends {
+  max-height: 94dvh;
+  touch-action: pan-y;
+  padding: 1.4em;
+}
+#friends * {
+  touch-action: pan-y;
+}
+#friends input {
+  display: block;
+  width: 100%;
+  margin: 0.5em 0 0;
+  padding: 0.75em;
+  color: white;
+  background: #090725;
+  border: 1px solid #6c63aa;
+  border-radius: 8px;
+  font: bold 16px Arial;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#colors,
+#joinForm,
+#roster div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 1em 0;
+}
+#colors button {
+  width: 12%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  transform: none;
+  box-shadow: none;
+}
+#colors [aria-pressed="true"] {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+#friends button {
+  margin-top: 0.6em;
+}
+#friends #leave,
+#friends #copy,
+#joinForm button {
+  background: #383063;
+  color: white;
+  box-shadow: none;
+}
+#joinForm button {
+  width: auto;
+}
+#code {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+#info {
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: #69faff;
+  text-transform: none;
+}
+#roster div {
+  border-left: 6px solid;
+  padding-left: 8px;
+  text-transform: none;
+}
+#roster strong {
+  font-size: 1em;
+}
+#exitRace {
+  position: absolute;
+  right: calc(3% + 55px);
+  top: 4%;
+  padding: 10px;
+  z-index: 4;
+  font-size: 12px;
+}
+@media (max-aspect-ratio: 1/1) {
+  #multi {
+    margin: 1em auto;
+  }
+}
+@media (max-height: 500px) {
+  #friends {
+    font-size: 13px;
+    padding: 1em;
+  }
+  #friends h2 {
+    margin: 0.25em;
+  }
+  #colors button {
+    width: 8%;
   }
 }

@@ -1,0 +1,27 @@
+{
+  "name": "neon-apex",
+  "version": "1.0.0",
+  "description": "Neon Apex arcade racing for one to six players",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ardoremy/neon-apex.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ardoremy/neon-apex/issues"
+  },
+  "homepage": "https://github.com/ardoremy/neon-apex#readme",
+  "dependencies": {
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

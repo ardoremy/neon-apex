@@ -1,4 +1,4 @@
-﻿function impact(side) {
+function impact(side) {
   const pos = at(player.s, side * halfWidth);
   for (let i = 0; i < 19; i++) {
     const a = pos.angle + Math.PI + side * Math.random() * 1.5;
@@ -25,41 +25,12 @@ function advance(dt) {
     return;
   }
   const car = player,
-    h = HANDLING;
+    old = car.s;
   elapsed += dt;
-  flash = Math.max(0, flash - dt);
-  const steer = Number(held("Right")) - Number(held("Left"));
   const drift = held("Space") && car.speed > 105;
-  const accel = held("Down")
-    ? -h.braking
-    : held("Up")
-      ? h.acceleration
-      : -h.coast;
-  car.speed = clamp(car.speed + dt * (drift ? -145 : accel), 0, h.topSpeed);
-  const turn = wrap(at(car.s + 100).angle - at(car.s).angle);
-  const target = steer * (drift ? h.driftAngle : h.steering);
-  car.heading += (target - car.heading) * (1 - Math.exp(-11 * dt));
-  // Road-relative movement keeps beginners facing forward even after a slide.
-  const bias = (turn * (1 - h.assist) * car.speed) / h.topSpeed;
-  car.slip +=
-    (car.heading - bias - car.slip) *
-    (1 - Math.exp(-(drift ? h.driftGrip : h.grip) * dt));
-  const old = car.s;
-  car.lane += Math.sin(car.slip) * car.speed * dt;
-  const edge = halfWidth - 19;
-  if (Math.abs(car.lane) > edge) {
-    const side = Math.sign(car.lane);
-    car.lane = side * edge;
-    if (!flash && car.speed > 70) {
-      impact(side);
-      car.speed *= 0.68;
-    }
-    car.slip = -side * Math.max(0.26, Math.abs(car.slip) * h.wallBounce);
-    car.heading = car.slip;
-  }
-  // An inside line travels a shorter distance around the bend.
-  const radiusFactor = clamp(1 - (turn * car.lane) / 100, 0.72, 1.28);
-  car.s += (car.speed * Math.cos(car.slip) * dt) / radiusFactor;
+  const collision = move(car, inputs(), dt);
+  flash = Math.max(0, flash - dt);
+  if (collision) impact(collision);
   if ((drift || Math.abs(car.slip) > 0.43) && car.speed > 85) {
     const p = at(car.s, car.lane);
     marks.push({ ...p, angle: p.angle + car.heading, t: elapsed });
@@ -71,35 +42,40 @@ function advance(dt) {
     p.y += p.vy * dt;
     p.life -= dt;
   }
-  for (const bot of rivals) {
-    const curve = Math.abs(wrap(at(bot.s + 140).angle - at(bot.s).angle));
-    bot.s +=
-      (bot.pace * Math.min(1, 0.32 + elapsed * 0.56) * dt) / (1 + 0.38 * curve);
-    // Yield to a faster car so the two sprites stay distinct.
-    const gap = Math.abs(bot.s - car.s);
-    const lane = Math.sign(bot.lane);
-    const goal =
-      gap < 150 && Math.abs(car.lane - bot.lane) < 47 ? lane * 103 : lane * 67;
-    bot.lane += (goal - bot.lane) * dt * 6;
-  }
-  place = 1 + rivals.filter((bot) => bot.s > car.s).length;
-  const line = (laps.length + 1) * lengthOfLap;
-  if (car.s >= line) {
-    const crossing = elapsed - (dt * (car.s - line)) / (car.s - old);
-    const lap = crossing - lapStart;
-    lapStart = crossing;
-    laps.push(lap);
-    if (lap < best) {
-      best = lap;
-      try {
-        localStorage.setItem("neonApexBest", best);
-      } catch {}
+  if (!online) {
+    for (const bot of rivals) {
+      const curve = Math.abs(wrap(at(bot.s + 140).angle - at(bot.s).angle));
+      bot.s +=
+        (bot.pace * Math.min(1, 0.32 + elapsed * 0.56) * dt) /
+        (1 + 0.38 * curve);
+      // Yield to a faster car so the two sprites stay distinct.
+      const gap = Math.abs(bot.s - car.s);
+      const lane = Math.sign(bot.lane);
+      const goal =
+        gap < 150 && Math.abs(car.lane - bot.lane) < 47
+          ? lane * 103
+          : lane * 67;
+      bot.lane += (goal - bot.lane) * dt * 6;
     }
-    if (laps.length === 3) {
-      elapsed = crossing;
-      finish();
-    } else beep(760);
-  }
+    place = 1 + rivals.filter((bot) => bot.s > car.s).length;
+    const line = (laps.length + 1) * lengthOfLap;
+    if (car.s >= line) {
+      const crossing = elapsed - (dt * (car.s - line)) / (car.s - old);
+      const lap = crossing - lapStart;
+      lapStart = crossing;
+      laps.push(lap);
+      if (lap < best) {
+        best = lap;
+        try {
+          localStorage.setItem("neonApexBest", best);
+        } catch {}
+      }
+      if (laps.length === 3) {
+        elapsed = crossing;
+        finish();
+      } else beep(760);
+    }
+  } else adjustOnline(dt);
   camera += wrap(at(car.s + 65).angle - camera) * (1 - Math.exp(-6 * dt));
 }
 
@@ -174,7 +150,22 @@ function render() {
     for (const y of [-12, 9]) box("#060517", -26, y, 13, 4);
     ctx.restore();
   }
-  for (const bot of rivals) drawCar(bot);
+  for (const bot of rivals) {
+    drawCar(bot);
+    if (online) {
+      const q = at(bot.s, bot.lane);
+      ctx.save();
+      ctx.translate(q.x, q.y);
+      ctx.rotate(camera + Math.PI / 2);
+      ctx.textAlign = "center";
+      ctx.font = "bold 14px Arial";
+      ctx.fillStyle = "white";
+      ctx.shadowColor = "black";
+      ctx.shadowBlur = 5;
+      ctx.fillText(bot.name, 0, -38);
+      ctx.restore();
+    }
+  }
   drawCar(player);
   for (const s of sparks) {
     ctx.strokeStyle = s.life > 0.23 ? "#fffca4" : "#ff9229";
@@ -218,12 +209,20 @@ function render() {
   }
   ctx.restore();
   $("lap").textContent = Math.min(3, laps.length + 1) + "/3";
-  $("pos").textContent = place + "/3";
+  $("pos").textContent = place + "/" + (rivals.length + 1);
   $("time").textContent = format(elapsed);
   $("speed").innerHTML =
     "<strong>" + Math.round(player.speed * 0.44) + "</strong> km/h";
   $("count").textContent =
-    countdown > 0 ? Math.ceil(countdown) : elapsed < 0.8 ? "GO!" : "";
+    state === "waiting"
+      ? "FINISH!"
+      : countdown > 0
+        ? Math.ceil(countdown)
+        : elapsed < 0.8
+          ? "GO!"
+          : Math.abs(player.heading) > 2
+            ? "TURN!"
+            : "";
 }
 
 let lastFrame = performance.now();
@@ -231,6 +230,7 @@ function frame(now) {
   let dt = clamp((now - lastFrame) / 1000, 0, 0.1);
   lastFrame = now;
   if (state !== "menu") {
+    if (online) syncInput();
     while (dt > 0 && (state === "countdown" || state === "racing")) {
       const step = Math.min(dt, 1 / 120);
       advance(step);
